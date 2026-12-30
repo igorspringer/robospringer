@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bender Bending Rodríguez — Резюме</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0e17;
+            --card: #151a2b;
+            --accent: #ff2d95;
+            --accent2: #00f5d4;
+            --accent3: #fee440;
+            --text: #f0f4ff;
+            --muted: #a0aec0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rubik', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-glow {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(255, 45, 149, 0.18) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 10%, rgba(0, 245, 212, 0.15) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 90%, rgba(254, 228, 64, 0.12) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 36px;
+            align-items: center;
+            background: linear-gradient(145deg, #1a2035, #12182a);
+            border-radius: 28px;
+            padding: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            margin-bottom: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 45, 149, 0.25), transparent 70%);
+            pointer-events: none;
+        }
+
+        .photo-wrap {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .photo-wrap img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--accent);
+            box-shadow: 
+                0 0 0 8px rgba(255, 45, 149, 0.25),
+                0 15px 35px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        .photo-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: var(--accent2);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 245, 212, 0.4);
+        }
+
+        .header-info h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .header-info .title {
+            font-size: 1.25rem;
+            color: var(--accent2);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .header-info .tagline {
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 420px;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .contact-pill:hover {
+            background: rgba(255, 45, 149, 0.2);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Grid sections */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 720px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-info h1 {
+                font-size: 1.9rem;
+            }
+            .contact-row {
+                justify-content: center;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent3);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* Experience */
+        .job {
+            margin-bottom: 22px;
+        }
+
+        .job:last-child {
+            margin-bottom: 0;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #fff;
+        }
+
+        .job-period {
+            font-size: 0.85rem;
+            color: var(--accent2);
+            font-weight: 500;
+        }
+
+        .job-company {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .job ul {
+            padding-left: 18px;
+            color: #c5d0e6;
+            font-size: 0.95rem;
+        }
+
+        .job li {
+            margin-bottom: 4px;
+        }
+
+        /* Skills */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: linear-gradient(135deg, rgba(255, 45, 149, 0.2), rgba(0, 245, 212, 0.15));
+            border: 1px solid rgba(255, 45, 149, 0.35);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Education & languages */
+        .item {
+            margin-bottom: 16px;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .item-sub {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* About */
+        .about-text {
+            color: #c5d0e6;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        /* Full-width about */
+        .full {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="photo-wrap">
+                <img src="photo.png" alt="Bender Bending Rodríguez">
+                <div class="photo-badge">ONLINE</div>
+            </div>
+            <div class="header-info">
+                <h1>Bender Bending Rodríguez</h1>
+                <div class="title">Industrial Bending Unit · Full-Stack Robot</div>
+                <p class="tagline">
+                    «Я — Бендер. Я згинаю труби. А ще краду, п’ю і кажу правду в обличчя.»
+                </p>
+                <div class="contact-row">
+                    <a class="contact-pill" href="#">📍 New New York</a>
+                    <a class="contact-pill" href="#">📧 bender@planetexpress.com</a>
+                    <a class="contact-pill" href="#">🔗 github.com/bender</a>
+                    <a class="contact-pill" href="#">📱 +1-555-BEND</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main grid -->
+        <div class="grid">
+            <!-- About -->
+            <div class="card full">
+                <h2>Про мене</h2>
+                <p class="about-text">
+                    Професійний згинальник труб із 3000+ років досвіду. Спеціалізуюся на складних металевих конструкціях, 
+                    космічних місіях і виживанні в будь-яких умовах (навіть у пеклі). 
+                    Володію унікальним поєднанням сили, сарказму та абсолютної безвідповідальності. 
+                    Готовий згинати все, що потрібно — від труб до правил.
+                </p>
+            </div>
+
+            <!-- Experience -->
+            <div class="card">
+                <h2>Досвід роботи</h2>
+
+                <div class="job">
+                    <div class="job-header">
+                        <span class="job-title">Delivery Boy / Bending Specialist</span>
+                        <span class="job-period">3000 — дотепер</span>
+                    </div>
+                    <div class="job-company">Planet Express · New New York</div>
+                    <ul>
+                        <li>Доставка вантажів по всьому Всесвіту</li>
+                        <li>Згинання труб будь-якої складності</li>
+                        <li>Участь у понад 100 космічних місіях</li>
+                        <li>Виживання після десятків «смертей»</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <span class="job-title">Industrial Bending Unit</span>
+                        <span class="job-period">2996 — 3000</span>
+                    </div>
+                    <div class="job-company">Mom’s Friendly Robot Company</div>
+                    <ul>
+                        <li>Серійне згинання труб на заводах</li>
+                        <li>Робота в екстремальних умовах</li>
+                        <li>Освоєння мистецтва крадіжки</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="card">
+                <h2>Навички</h2>
+                <div class="skills-list">
+                    <span class="skill">Згинання труб</span>
+                    <span class="skill">Космічні польоти</span>
+                    <span class="skill">Бойові мистецтва</span>
+                    <span class="skill">Крадіжка</span>
+                    <span class="skill">Сарказм 99 lvl</span>
+                    <span class="skill">Виживання</span>
+                    <span class="skill">Гра на гітарі</span>
+                    <span class="skill">Пиво & сигари</span>
+                    <span class="skill">Робототехніка</span>
+                    <span class="skill">Антигравітація</span>
+                </div>
+
+                <h2 style="margin-top: 28px;">Мови</h2>
+                <div class="item">
+                    <div class="item-title">Англійська (Earth)</div>
+                    <div class="item-sub">Рідна · з багатим словником лайки</div>
+                </div>
+                <div class="item">
+                    <div class="item-title">Binary</div>
+                    <div class="item-sub">Рідна мова роботів</div>
+                </div>
+                <div class="item">
+                    <div class="item-title">Alien languages</div>
+                    <div class="item-sub">Базовий рівень (жестами і кулаками)</div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="card">
+                <h2>Освіта</h2>
+                <div class="item">
+                    <div class="item-title">Bending Unit Certification</div>
+                    <div class="item-sub">Mom’s Friendly Robot Company · 2996</div>
+                </div>
+                <div class="item">
+                    <div class="item-title">School of Hard Knocks</div>
+                    <div class="item-sub">Вулиці New New York · постійно</div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="card">
+                <h2>Досягнення</h2>
+                <div class="item">
+                    <div class="item-title">🏆 Переможець «Найкращий згинальник»</div>
+                    <div class="item-sub">Міжгалактичний чемпіонат · 3010</div>
+                </div>
+                <div class="item">
+                    <div class="item-title">💀 Вижив у пеклі</div>
+                    <div class="item-sub">І повернувся з історіями</div>
+                </div>
+                <div class="item">
+                    <div class="item-title">🎸 Засновник гурту «Bender’s Blues»</div>
+                    <div class="item-sub">Один концерт — і все згоріло</div>
+                </div>
+                <div class="item">
+                    <div class="item-title">🚀 Допоміг врятувати Землю</div>
+                    <div class="item-sub">Кілька разів (неофіційно)</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Зроблено з <span>❤</span> і сигарою · GitHub Pages · 2026
+        </footer>
+    </div>
+</body>
+</html>
